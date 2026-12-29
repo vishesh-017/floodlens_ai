@@ -1,4 +1,28 @@
+# Dependencies & virtual environments
 node_modules/
+frontend/node_modules/
+.venv/
+venv/
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+
+# Environment & IDE
 .env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local media / video production artifacts
+video_builder/
+*.mp4
+*.webm
+*.wav
+*.mp3
