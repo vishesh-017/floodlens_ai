@@ -14,6 +14,7 @@ import {
   evaluateAssets,
   generateScenarioGrid,
 } from './data/aoiScenarios';
+import { apiUrl } from './lib/api';
 import type {
   CustomInferenceResult,
   EvaluatedAsset,
@@ -69,7 +70,7 @@ export function App() {
   const [isLiveProjected, setIsLiveProjected] = useState<boolean>(false);
 
   useEffect(() => {
-    fetch('/api/health')
+    fetch(apiUrl('/api/health'))
       .then((r) => {
         if (r.ok) setBackendOnline(true);
       })
@@ -99,7 +100,7 @@ export function App() {
     setLiveError(null);
     setRightTab('live_eo');
     try {
-      const resp = await fetch('/api/live/predict', {
+      const resp = await fetch(apiUrl('/api/live/predict'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ lat: targetLat, lon: targetLon, threshold }),

@@ -18,6 +18,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { apiUrl } from '../lib/api';
 import { FLOODLENS_MODELS } from '../data/aoiScenarios';
 import type {
   AoiScenario,
@@ -107,7 +108,7 @@ export const RightIntelDrawer: React.FC<RightIntelDrawerProps> = ({
       form.append('sensor', sensor);
       form.append('threshold', threshold.toFixed(2));
 
-      const resp = await fetch('/api/infer', {
+      const resp = await fetch(apiUrl('/api/infer'), {
         method: 'POST',
         body: form,
       });
@@ -130,7 +131,7 @@ export const RightIntelDrawer: React.FC<RightIntelDrawerProps> = ({
   const handleRunPipeline = async () => {
     setPipelineRunning(true);
     try {
-      const resp = await fetch('/api/pipeline/run', {
+      const resp = await fetch(apiUrl('/api/pipeline/run'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
